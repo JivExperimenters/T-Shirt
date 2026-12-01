@@ -171,7 +171,7 @@ For accepted feedback, preserve the chain **issue → decision → commit/PR →
 
 - **Method:** Inspected public US desktop pages for Crazy Dog, CheapesTees, and Jiffy on November 4–5, 2026. Recorded the homepage, category/listing, product, and cart/checkout-entry stages as `E01–E12`. Threadless and Redbubble are proposed for follow-up, not part of this evidence set. No account was created, mailing list joined, or payment submitted.
 - **My work:** Selected the competitors and shopper scenario, captured the screenshots, recorded the visible page details, and chose the proposed audience and store direction.
-- **AI assistance:** As disclosed in the PDF, ChatGPT and Gemini helped organize notes and screenshots into the report, systematically check Cialdini principles, separate design lenses, and format evidence-to-recommendation chains. I remain responsible for verifying and explaining the research.
+- **AI assistance:** ChatGPT and Gemini helped organize notes and screenshots into the report, systematically check Cialdini principles, separate design lenses, and format evidence-to-recommendation chains. I remain responsible for verifying and explaining the research.
 - **Limits:** Shipping/tax totals were not confirmed on Crazy Dog or CheapesTees. Ratings and merchant claims were not independently audited. Prices, offers, availability, and delivery estimates may change. The personas are untested hypotheses; no conversion impact has been established.
 - **Items to recheck:** The report text and screenshot differ on the CheapesTees `E07` comparison price and on some Jiffy `E10–E11` review/extended-size details. See [the full evidence gallery](./screenshots.md) and [comparison notes](./competitors.md).
 
@@ -179,7 +179,6 @@ For accepted feedback, preserve the chain **issue → decision → commit/PR →
 
 - Primary sites: [Crazy Dog T-Shirts](https://www.crazydogtshirts.com/), [CheapesTees](https://www.cheapestees.com/), and [Jiffy](https://www.jiffy.com/).
 - Frameworks: [Pearson archetypes](https://carolspearson.com/about/the-pearson-12-archetype-system-human-development-and-evolution), [Cialdini principles](https://cialdini.com/principles), and V&A on [Modernism](https://www.vam.ac.uk/articles/what-was-modernism) and [Postmodernism](https://www.vam.ac.uk/articles/what-is-postmodernism).
-- [Full competitive research report (PDF)](IS117_TShirt_Competitive_Research_Report_Jivitesh_Duddu.docx.pdf)
 - [Screenshot gallery and captions](./screenshots.md) · [Method and limitations](./methodology.md) · [Website specifications](./specifications.md)
 
-The VitePress documentation source is in this repository. GitHub Pages publishing still requires the deployment workflow to be added and enabled; this README does not claim the documentation site is live.
+This README is the VitePress research-report homepage. The deployment workflow builds the site into `.vitepress/dist`; GitHub Pages must publish that generated output rather than the repository root.
