@@ -184,3 +184,9 @@ The table below matches the exact issue numbers and states in [JivExperimenters/
 - **Methodology:** [methodology.md](./methodology.md)
 - **Specifications:** [specifications.md](./specifications.md)
 - **Peer feedback log:** [peer-feedback.md](./peer-feedback.md)
+
+## Build A/B
+
+- [Direct Build A/B project record](https://jivexperimenters.github.io/T-Shirt/build)
+- [Live Version A](https://jivexperimenters.github.io/T-Shirt/version-a.html)
+- [Live Version B](https://jivexperimenters.github.io/T-Shirt/version-b.html)

@@ -14,6 +14,9 @@ export default defineConfig({
       { text: "Competitors", link: "/competitors" },
       { text: "Specifications", link: "/specifications" },
       { text: "Screenshots", link: "/screenshots" },
+        { text: "Build A/B", link: "/build" },
+        { text: "Version A", link: "/version-a.html", target: "_blank" },
+        { text: "Version B", link: "/version-b.html", target: "_blank" },
     ],
     sidebar: [
       {
@@ -26,6 +29,8 @@ export default defineConfig({
           { text: "Screenshot evidence", link: "/screenshots" },
           { text: "Method and limitations", link: "/methodology" },
           { text: "Peer feedback", link: "/peer-feedback" },
+          { text: "Build A/B record", link: "/build" },
+          { text: "Store plan", link: "/plan" },
         ],
       },
     ],

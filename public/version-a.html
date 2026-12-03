@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Version A — Modernist Grid Storefront | ComfyCloth 404 Build A/B</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+    .promo-ribbon {
+      background: #0f172a;
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; }
+    .pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 8px;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    nav a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h2 { font-size: 1.05rem; margin: 0; }
+    .muted { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+    .size-btn {
+      min-height: 36px;
+      padding: 4px 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .size-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .fit-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .bar-track { height: 6px; background: #e2e8f0; border-radius: 999px; margin: 3px 0 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); }
+    .qty-row { display: flex; gap: 8px; align-items: center; }
+    .qty-row input {
+      width: 68px;
+      min-height: 40px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .btn {
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+    }
+    .btn-secondary { background: #e2e8f0; color: var(--ink); }
+    .card-err { color: var(--danger); font-size: 0.82rem; font-weight: 600; min-height: 18px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .remove-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .totals { margin: 12px 0; font-size: 0.92rem; }
+    .totals div { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .totals .grand { font-weight: 800; font-size: 1.08rem; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; }
+
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 10px 0 4px; }
+    input[type="text"] {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .alert-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .alert-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      background: #f8fafc;
+    }
+    .demo-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="promo-ribbon">
+    Open Student Code: <strong>CAMPUS10</strong> (10% off) · Free Shipping at $45+ · $0.00 Preselected Fees · <strong>DEMO STORE ONLY</strong>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">ComfyCloth 404 <span class="pill">Version A: Modernist Grid</span></div>
+      <nav aria-label="Store navigation">
+        <a href="./build">Build A/B Record</a>
+        <a href="./plan">Store Plan</a>
+        <a class="primary" href="./version-b.html">Try Version B (Guided Spotlight)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section aria-label="T-Shirt catalog">
+      <h1 style="margin:0 0 6px;font-size:1.5rem;">6 Original Campus &amp; Indie Graphic Tees</h1>
+      <p class="muted" style="margin-bottom:16px;">Pick a size (<code>S–XL $18</code>, <code>2XL $20</code>, <code>3XL $21</code>), set quantity (<code>1–20</code>), and add to your demo cart.</p>
+      <div id="catalog" class="grid"></div>
+    </section>
+
+    <aside aria-label="Cart, demo checkout, and saved order history">
+      <section class="panel">
+        <h2>Demo Cart &amp; Checkout</h2>
+        <div class="demo-note"><strong>Demo data only:</strong> Use a fictional name &amp; 5-digit ZIP. No real payment or personal info is collected.</div>
+        <div id="cart-items"></div>
+        <div id="cart-totals" class="totals"></div>
+
+        <form id="checkout-form" novalidate>
+          <label for="demo-name">Fictional Demo Name *</label>
+          <input id="demo-name" type="text" placeholder="e.g., Maya Lin (Demo)" autocomplete="off" />
+
+          <label for="demo-zip">5-Digit ZIP Code *</label>
+          <input id="demo-zip" type="text" placeholder="e.g., 07405" maxlength="10" autocomplete="off" />
+
+          <label for="demo-promo">Promo Code (optional — try CAMPUS10)</label>
+          <input id="demo-promo" type="text" placeholder="CAMPUS10" autocomplete="off" />
+
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button type="submit" class="btn">Place Demo Order</button>
+          </div>
+          <div id="checkout-feedback" role="alert" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Saved Order History (Persists on Reload)</h2>
+        <label for="order-search">Find by Reference (e.g., DEMO-1001)</label>
+        <input id="order-search" type="text" placeholder="Type DEMO-1001 to filter..." />
+        <div id="order-history" style="margin-top:12px;"></div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="./store-shared.js"></script>
+  <script>
+    const selectedSizeByShirt = {};
+    SHIRTS.forEach((s) => (selectedSizeByShirt[s.id] = "M"));
+    let cart = loadCart();
+
+    function renderCatalog() {
+      const container = document.getElementById("catalog");
+      container.innerHTML = SHIRTS.map((shirt) => {
+        const activeSize = selectedSizeByShirt[shirt.id];
+        const unitPrice = getUnitPriceCents(shirt.id, activeSize);
+        const sizeButtons = SIZES.map((z) => `
+          <button type="button" class="size-btn" data-shirt="${shirt.id}" data-size="${z.code}" aria-pressed="${z.code === activeSize}">
+            ${z.label}
+          </button>
+        `).join("");
+        return `
+          <article class="card">
+            ${renderShirtSvg(shirt)}
+            <div class="price-row">
+              <h2>${shirt.title}</h2>
+              <span class="price">${formatMoney(unitPrice)}</span>
+            </div>
+            <p class="muted">${shirt.fabric}</p>
+            <div class="fit-box">
+              <div><strong>Fit:</strong> ${shirt.fit.label} (${shirt.fit.fitPct}% of ${shirt.fit.reviews} demo reviews)</div>
+              <div class="bar-track"><div class="bar-fill" style="width:${shirt.fit.fitPct}%"></div></div>
+              <div>Softness: ${shirt.fit.softness}/5 · Wash Durability: ${shirt.fit.wash}/5</div>
+            </div>
+            <div class="sizes" role="group" aria-label="Choose size for ${shirt.title}">${sizeButtons}</div>
+            <div class="qty-row">
+              <label for="qty-${shirt.id}" style="margin:0;font-size:0.84rem;">Qty</label>
+              <input id="qty-${shirt.id}" type="text" value="1" inputmode="numeric" aria-label="Quantity for ${shirt.title}" />
+              <button type="button" class="btn add-btn" data-shirt="${shirt.id}">Add to Cart</button>
+            </div>
+            <div id="err-${shirt.id}" class="card-err" role="alert"></div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedSizeByShirt[btn.dataset.shirt] = btn.dataset.size;
+          renderCatalog();
+        });
+      });
+
+      container.querySelectorAll(".add-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const shirtId = btn.dataset.shirt;
+          const shirt = SHIRTS.find((s) => s.id === shirtId);
+          const qtyInput = document.getElementById("qty-" + shirtId);
+          const errBox = document.getElementById("err-" + shirtId);
+          const check = validateQuantity(qtyInput.value);
+          if (!check.valid) {
+            errBox.textContent = check.error;
+            return;
+          }
+          errBox.textContent = "";
+          const size = selectedSizeByShirt[shirtId];
+          const unitPriceCents = getUnitPriceCents(shirtId, size);
+          const existing = cart.find((i) => i.shirtId === shirtId && i.size === size);
+          if (existing) {
+            existing.quantity = Math.min(20, existing.quantity + check.value);
+          } else {
+            cart.push({ shirtId, title: shirt.title, size, unitPriceCents, quantity: check.value });
+          }
+          saveCart(cart);
+          renderCart();
+        });
+      });
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById("cart-items");
+      const totalsEl = document.getElementById("cart-totals");
+      const promoInput = document.getElementById("demo-promo").value;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<p class="muted">Cart is empty. Add a shirt on the left to begin.</p>`;
+      } else {
+        itemsEl.innerHTML = cart.map((item, idx) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.title}</strong> (${item.size}) × ${item.quantity}<br/>
+              <span class="muted">${formatMoney(item.unitPriceCents)} each</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong>${formatMoney(item.unitPriceCents * item.quantity)}</strong>
+              <button type="button" class="remove-btn" data-idx="${idx}" aria-label="Remove ${item.title}">×</button>
+            </div>
+          </div>
+        `).join("");
+        itemsEl.querySelectorAll(".remove-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            cart.splice(Number(b.dataset.idx), 1);
+            saveCart(cart);
+            renderCart();
+          });
+        });
+      }
+
+      const t = calculateTotals(cart, promoInput);
+      totalsEl.innerHTML = `
+        <div><span>Subtotal</span><span>${formatMoney(t.subtotalCents)}</span></div>
+        <div><span>Promo Discount</span><span>-${formatMoney(t.discountCents)}</span></div>
+        <div><span>Shipping (${t.subtotalCents >= 4500 ? "Free at $45+" : "Flat Standard"})</span><span>${formatMoney(t.shippingCents)}</span></div>
+        <div><span>Preselected Protection Fees</span><span>$0.00</span></div>
+        <div class="grand"><span>Demo Total</span><span>${formatMoney(t.totalCents)}</span></div>
+      `;
+    }
+
+    function renderOrders(filterText = "") {
+      const orders = loadOrders();
+      const q = filterText.trim().toUpperCase();
+      const filtered = q ? orders.filter((o) => o.reference.toUpperCase().includes(q)) : orders;
+      const el = document.getElementById("order-history");
+      if (filtered.length === 0) {
+        el.innerHTML = `<p class="muted">${orders.length === 0 ? "No saved demo orders yet." : "No order matches that reference."}</p>`;
+        return;
+      }
+      el.innerHTML = filtered.map((o) => `
+        <div class="order-card">
+          <div><strong>${o.reference}</strong> · <strong>${formatMoney(o.totalCents)}</strong> <span class="muted">(${o.version})</span></div>
+          <div>${o.demoCustomer} · ZIP ${o.zipCode} · Promo: ${o.promoCode}</div>
+          <div class="muted">${o.items.map((i) => `${i.title} (${i.size}) ×${i.quantity}`).join(", ")}</div>
+          <div class="muted">${o.createdAt}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("demo-promo").addEventListener("input", renderCart);
+    document.getElementById("order-search").addEventListener("input", (e) => renderOrders(e.target.value));
+
+    document.getElementById("checkout-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fb = document.getElementById("checkout-feedback");
+      const check = validateCheckout({
+        cart,
+        demoName: document.getElementById("demo-name").value,
+        zipCode: document.getElementById("demo-zip").value,
+        promoCode: document.getElementById("demo-promo").value,
+      });
+      if (!check.valid) {
+        fb.className = "alert-err";
+        fb.innerHTML = "<strong>Please fix before ordering:</strong><ul style='margin:6px 0 0;padding-left:18px;'>" +
+          check.errors.map((err) => `<li>${err}</li>`).join("") + "</ul>";
+        return;
+      }
+      const order = saveOrder({
+        cart,
+        demoName: check.cleanName,
+        zipCode: check.cleanZip,
+        promoCode: check.promoCode,
+        versionLabel: "Version A",
+      });
+      cart = [];
+      fb.className = "alert-ok";
+      fb.innerHTML = `<strong>Demo Order Saved!</strong> Reference: <code>${order.reference}</code> · Total: <strong>${formatMoney(order.totalCents)}</strong>. Reload this page to verify both stay in Saved Order History.`;
+      renderCart();
+      renderOrders();
+    });
+
+    renderCatalog();
+    renderCart();
+    renderOrders();
+  </script>
+</body>
+</html>
