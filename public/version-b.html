@@ -9,12 +9,12 @@
       --bg: #0b0d10;
       --surface: #11151a;
       --ink: #ffffff;
-      --muted: #cbd5e1;
+      --muted: #dde5ef;
       --border: #303943;
       --comfy-blue: #4d96d8;
-      --accent: #4d96d8;
+      --accent: #79b4e5;
       --gold: #d8b45a;
-      --accent-soft: rgba(77, 150, 216, 0.16);
+      --accent-soft: rgba(121, 180, 229, 0.16);
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
       --ok: #166534;
@@ -64,6 +64,35 @@
       margin: 0 auto;
       padding: 26px 20px 60px;
     }
+    .page-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #171b20 0%, #11151a 70%);
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 4px;
+    }
+    .page-intro h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      line-height: 1.12;
+    }
+    .page-intro p:last-child {
+      max-width: 420px;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
     .split {
       display: grid;
       grid-template-columns: minmax(280px, 1fr) minmax(0, 1.35fr);
@@ -76,6 +105,18 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
+    }
+    .spotlight-panel {
+      position: sticky;
+      top: 20px;
+      overflow: hidden;
+    }
+    #spotlight-svg {
+      aspect-ratio: 240 / 170;
+      max-height: 390px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #f8fafc;
     }
     .step-badge {
       display: inline-block;
@@ -103,7 +144,10 @@
       background: var(--surface);
       cursor: pointer;
       font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.35;
     }
+    .shirt-opt .option-tagline { color: var(--muted); display: block; margin-top: 3px; }
     .shirt-opt[aria-pressed="true"] {
       border-color: var(--accent);
       background: rgba(77, 150, 216, 0.14);
@@ -141,12 +185,12 @@
       padding: 10px 16px;
       border-radius: 8px;
       border: none;
-      background: var(--accent);
-      color: #fff;
+      background: var(--gold);
+      color: #11151a;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-dark { background: #0f172a; }
+    .btn-dark { background: var(--gold); color: #11151a; }
     .step-divider { border-top: 1px solid var(--border); margin: 18px 0; padding-top: 16px; }
     .fit-box {
       background: #171b20;
@@ -156,16 +200,51 @@
       margin-top: 12px;
       font-size: 0.88rem;
     }
+    .fit-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+    }
+    .fit-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .fit-facts div {
+      min-width: 0;
+      color: var(--muted);
+    }
+    .fit-facts strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
     .bar-track { height: 7px; background: #303943; border-radius: 999px; margin: 4px 0 8px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--gold); }
     .totals { background: #171b20; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 12px 0; font-size: 0.92rem; }
     .totals div { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .totals .grand { font-weight: 800; font-size: 1.06rem; border-top: 1px solid #cbd5e1; padding-top: 6px; margin-top: 6px; }
+    .totals-heading {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+    }
     .alert-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.88rem; }
     .alert-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.88rem; }
     .order-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: #171b20; font-size: 0.9rem; }
     @media (max-width: 820px) {
       .split { grid-template-columns: 1fr; }
+      .page-intro { align-items: start; flex-direction: column; }
+      .spotlight-panel { position: static; }
+    }
+    @media (max-width: 520px) {
+      main { padding: 18px 12px 40px; }
+      .panel, .page-intro { padding: 16px; }
+      .header-inner { align-items: start; }
+      .option-grid { grid-template-columns: 1fr; }
+      .fit-facts { grid-template-columns: 1fr; }
+      .row { align-items: stretch; }
+      .row > div { width: 100% !important; }
+      .row .btn { width: 100%; }
+      .totals div { gap: 12px; }
     }
   </style>
 </head>
@@ -184,9 +263,16 @@
   </header>
 
   <main>
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Build B · Guided preview</p>
+        <h1 id="page-title">Build a tee in three clear steps.</h1>
+      </div>
+      <p>Choose a graphic, select size and quantity, then review one transparent demo total.</p>
+    </section>
     <div class="split">
       <!-- Live Spotlight Preview -->
-      <section class="panel" aria-label="Live shirt spotlight preview">
+      <section class="panel spotlight-panel" aria-label="Live shirt spotlight preview">
         <div id="spotlight-svg"></div>
         <h1 id="spotlight-title" style="font-size:1.35rem;margin-top:12px;"></h1>
         <p id="spotlight-meta" class="muted"></p>
@@ -267,9 +353,14 @@
       document.getElementById("spotlight-meta").textContent = `${shirt.tagline} · ${shirt.fabric}`;
       document.getElementById("spotlight-price").textContent = `${formatMoney(price)} (Size ${activeSize})`;
       document.getElementById("spotlight-fit").innerHTML = `
-        <div><strong>Wearer Fit Summary (${shirt.fit.reviews} demo reviews):</strong> ${shirt.fit.label} (${shirt.fit.fitPct}%)</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${shirt.fit.fitPct}%"></div></div>
-        <div>Fabric Softness: <strong>${shirt.fit.softness}/5</strong> · Wash Durability: <strong>${shirt.fit.wash}/5</strong></div>
+        <h3>Fit &amp; fabric at a glance</h3>
+        <div class="fit-facts">
+          <div>Fit<strong>${shirt.fit.label} · ${shirt.fit.fitPct}%</strong></div>
+          <div>Softness<strong>${shirt.fit.softness}/5</strong></div>
+          <div>Wash durability<strong>${shirt.fit.wash}/5</strong></div>
+        </div>
+        <div class="bar-track" aria-label="${shirt.fit.fitPct}% wearer fit rating"><div class="bar-fill" style="width:${shirt.fit.fitPct}%"></div></div>
+        <div class="muted">Based on ${shirt.fit.reviews} demo reviews.</div>
       `;
     }
 
@@ -278,7 +369,7 @@
       optEl.innerHTML = SHIRTS.map((s) => `
         <button type="button" class="shirt-opt" data-id="${s.id}" aria-pressed="${s.id === activeShirtId}">
           <strong>${s.title}</strong><br/>
-          <span style="color:#475569;font-size:0.8rem;">${s.tagline}</span>
+          <span class="option-tagline">${s.tagline}</span>
         </button>
       `).join("");
       optEl.querySelectorAll(".shirt-opt").forEach((b) => {
@@ -328,6 +419,7 @@
 
       const t = calculateTotals(cart, document.getElementById("b-promo").value);
       document.getElementById("b-totals").innerHTML = `
+        <h3 class="totals-heading">Demo total</h3>
         <div><span>Subtotal</span><span>${formatMoney(t.subtotalCents)}</span></div>
         <div><span>Promo Discount</span><span>-${formatMoney(t.discountCents)}</span></div>
         <div><span>Shipping (${t.subtotalCents >= 4500 ? "Free at $45+" : "Flat Standard"})</span><span>${formatMoney(t.shippingCents)}</span></div>
