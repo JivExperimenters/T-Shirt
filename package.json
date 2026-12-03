@@ -2,6 +2,7 @@
   "name": "tshirt-research-docs",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "vitepress build",
     "dev": "vitepress dev --port 5180",
