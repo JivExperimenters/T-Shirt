@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Version B — Spotlight + 3-Step Guided Flow | ComfyCloth 404 Build A/B</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 20px;
+    }
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-inner a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 7px 12px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+    }
+    .header-inner a.primary { background: var(--accent); border-color: var(--accent); }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 26px 20px 60px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(0, 1.35fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .step-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1, h2 { margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 0.9rem; margin: 0 0 10px; }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .shirt-opt {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .shirt-opt[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: #f0fdfa;
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .size-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .size-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    input[type="text"] {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-dark { background: #0f172a; }
+    .step-divider { border-top: 1px solid #e2e8f0; margin: 18px 0; padding-top: 16px; }
+    .fit-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    .bar-track { height: 7px; background: #e2e8f0; border-radius: 999px; margin: 4px 0 8px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); }
+    .totals { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin: 12px 0; font-size: 0.92rem; }
+    .totals div { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .totals .grand { font-weight: 800; font-size: 1.06rem; border-top: 1px solid #cbd5e1; padding-top: 6px; margin-top: 6px; }
+    .alert-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.88rem; }
+    .alert-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.88rem; }
+    .order-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: #f8fafc; font-size: 0.9rem; }
+    @media (max-width: 820px) {
+      .split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <strong>ComfyCloth 404 — Version B (Spotlight + 3-Step Guided Flow)</strong>
+        <div style="font-size:0.84rem;color:#cbd5e1;">Open code: <strong>CAMPUS10</strong> (10% off) · Free shipping $45+ · $0.00 hidden fees · Demo only</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="./build">Build A/B Record</a>
+        <a class="primary" href="./version-a.html">Try Version A (Grid)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="split">
+      <!-- Live Spotlight Preview -->
+      <section class="panel" aria-label="Live shirt spotlight preview">
+        <div id="spotlight-svg"></div>
+        <h1 id="spotlight-title" style="font-size:1.35rem;margin-top:12px;"></h1>
+        <p id="spotlight-meta" class="muted"></p>
+        <div style="font-size:1.3rem;font-weight:800;color:var(--accent);" id="spotlight-price"></div>
+        <div id="spotlight-fit" class="fit-box"></div>
+      </section>
+
+      <!-- 3-Step Guided Flow -->
+      <section class="panel" aria-label="3-Step guided demo checkout">
+        <div>
+          <span class="step-badge">Step 1 of 3</span>
+          <h2 style="font-size:1.1rem;">Pick Your Graphic Tee (6 Options)</h2>
+          <div id="shirt-options" class="option-grid"></div>
+        </div>
+
+        <div class="step-divider">
+          <span class="step-badge">Step 2 of 3</span>
+          <h2 style="font-size:1.1rem;">Pick Size, Quantity &amp; Add to Order</h2>
+          <div id="size-options" class="sizes" role="group" aria-label="Select shirt size"></div>
+          <div class="row">
+            <div style="width:110px;">
+              <label for="b-qty">Quantity (1–20)</label>
+              <input id="b-qty" type="text" value="1" inputmode="numeric" />
+            </div>
+            <button type="button" id="b-add-btn" class="btn">Add Selected Shirt to Order</button>
+          </div>
+          <div id="b-qty-err" role="alert" style="color:var(--danger);font-size:0.86rem;font-weight:600;"></div>
+          <div id="b-cart-list" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="step-divider">
+          <span class="step-badge">Step 3 of 3</span>
+          <h2 style="font-size:1.1rem;">Demo Shipping &amp; Place Order (Fake Info Only)</h2>
+          <div id="b-totals" class="totals"></div>
+          <form id="b-checkout-form" novalidate>
+            <div class="row">
+              <div style="flex:1;min-width:180px;">
+                <label for="b-name">Fictional Demo Name *</label>
+                <input id="b-name" type="text" placeholder="e.g., Maya Lin (Demo)" autocomplete="off" />
+              </div>
+              <div style="width:140px;">
+                <label for="b-zip">5-Digit ZIP *</label>
+                <input id="b-zip" type="text" placeholder="07405" maxlength="10" autocomplete="off" />
+              </div>
+            </div>
+            <label for="b-promo">Promo Code (optional — try CAMPUS10)</label>
+            <input id="b-promo" type="text" placeholder="CAMPUS10" autocomplete="off" />
+            <div style="margin-top:14px;">
+              <button type="submit" class="btn btn-dark" style="width:100%;">Place Demo Order</button>
+            </div>
+            <div id="b-feedback" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-label="Saved order history">
+      <h2>Saved Order History (Same Browser Storage Across Reloads)</h2>
+      <div style="max-width:320px;margin-bottom:12px;">
+        <label for="b-search">Find by Reference (e.g., DEMO-1001)</label>
+        <input id="b-search" type="text" placeholder="Filter by reference..." />
+      </div>
+      <div id="b-orders"></div>
+    </section>
+  </main>
+
+  <script src="./store-shared.js"></script>
+  <script>
+    let activeShirtId = SHIRTS[0].id;
+    let activeSize = "M";
+    let cart = loadCart();
+
+    function renderSpotlight() {
+      const shirt = SHIRTS.find((s) => s.id === activeShirtId);
+      const price = getUnitPriceCents(activeShirtId, activeSize);
+      document.getElementById("spotlight-svg").innerHTML = renderShirtSvg(shirt);
+      document.getElementById("spotlight-title").textContent = shirt.title;
+      document.getElementById("spotlight-meta").textContent = `${shirt.tagline} · ${shirt.fabric}`;
+      document.getElementById("spotlight-price").textContent = `${formatMoney(price)} (Size ${activeSize})`;
+      document.getElementById("spotlight-fit").innerHTML = `
+        <div><strong>Wearer Fit Summary (${shirt.fit.reviews} demo reviews):</strong> ${shirt.fit.label} (${shirt.fit.fitPct}%)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${shirt.fit.fitPct}%"></div></div>
+        <div>Fabric Softness: <strong>${shirt.fit.softness}/5</strong> · Wash Durability: <strong>${shirt.fit.wash}/5</strong></div>
+      `;
+    }
+
+    function renderStep1And2() {
+      const optEl = document.getElementById("shirt-options");
+      optEl.innerHTML = SHIRTS.map((s) => `
+        <button type="button" class="shirt-opt" data-id="${s.id}" aria-pressed="${s.id === activeShirtId}">
+          <strong>${s.title}</strong><br/>
+          <span style="color:#475569;font-size:0.8rem;">${s.tagline}</span>
+        </button>
+      `).join("");
+      optEl.querySelectorAll(".shirt-opt").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeShirtId = b.dataset.id;
+          renderSpotlight();
+          renderStep1And2();
+        });
+      });
+
+      const sizeEl = document.getElementById("size-options");
+      sizeEl.innerHTML = SIZES.map((z) => `
+        <button type="button" class="size-btn" data-size="${z.code}" aria-pressed="${z.code === activeSize}">
+          ${z.label}
+        </button>
+      `).join("");
+      sizeEl.querySelectorAll(".size-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeSize = b.dataset.size;
+          renderSpotlight();
+          renderStep1And2();
+        });
+      });
+    }
+
+    function renderCartAndTotals() {
+      const listEl = document.getElementById("b-cart-list");
+      if (cart.length === 0) {
+        listEl.innerHTML = `<p class="muted">No shirts added yet. Click <strong>Add Selected Shirt to Order</strong> in Step 2.</p>`;
+      } else {
+        listEl.innerHTML = cart.map((item, i) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:0.9rem;">
+            <span><strong>${item.title}</strong> (${item.size}) × ${item.quantity}</span>
+            <span><strong>${formatMoney(item.unitPriceCents * item.quantity)}</strong>
+              <button type="button" data-rm="${i}" style="margin-left:8px;cursor:pointer;">×</button>
+            </span>
+          </div>
+        `).join("");
+        listEl.querySelectorAll("button[data-rm]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            cart.splice(Number(btn.dataset.rm), 1);
+            saveCart(cart);
+            renderCartAndTotals();
+          });
+        });
+      }
+
+      const t = calculateTotals(cart, document.getElementById("b-promo").value);
+      document.getElementById("b-totals").innerHTML = `
+        <div><span>Subtotal</span><span>${formatMoney(t.subtotalCents)}</span></div>
+        <div><span>Promo Discount</span><span>-${formatMoney(t.discountCents)}</span></div>
+        <div><span>Shipping (${t.subtotalCents >= 4500 ? "Free at $45+" : "Flat Standard"})</span><span>${formatMoney(t.shippingCents)}</span></div>
+        <div><span>Preselected Fees</span><span>$0.00</span></div>
+        <div class="grand"><span>Demo Total</span><span>${formatMoney(t.totalCents)}</span></div>
+      `;
+    }
+
+    function renderOrders(filter = "") {
+      const orders = loadOrders();
+      const q = filter.trim().toUpperCase();
+      const shown = q ? orders.filter((o) => o.reference.toUpperCase().includes(q)) : orders;
+      const el = document.getElementById("b-orders");
+      if (shown.length === 0) {
+        el.innerHTML = `<p class="muted">${orders.length === 0 ? "No saved demo orders yet." : "No matching order reference found."}</p>`;
+        return;
+      }
+      el.innerHTML = shown.map((o) => `
+        <div class="order-card">
+          <strong>${o.reference}</strong> · <strong>${formatMoney(o.totalCents)}</strong> <span class="muted">(${o.version})</span><br/>
+          ${o.demoCustomer} · ZIP ${o.zipCode} · Promo: ${o.promoCode}<br/>
+          <span class="muted">${o.items.map((i) => `${i.title} (${i.size}) ×${i.quantity}`).join(", ")} · ${o.createdAt}</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("b-add-btn").addEventListener("click", () => {
+      const errEl = document.getElementById("b-qty-err");
+      const check = validateQuantity(document.getElementById("b-qty").value);
+      if (!check.valid) {
+        errEl.textContent = check.error;
+        return;
+      }
+      errEl.textContent = "";
+      const shirt = SHIRTS.find((s) => s.id === activeShirtId);
+      const unitPriceCents = getUnitPriceCents(activeShirtId, activeSize);
+      const existing = cart.find((i) => i.shirtId === activeShirtId && i.size === activeSize);
+      if (existing) {
+        existing.quantity = Math.min(20, existing.quantity + check.value);
+      } else {
+        cart.push({ shirtId: activeShirtId, title: shirt.title, size: activeSize, unitPriceCents, quantity: check.value });
+      }
+      saveCart(cart);
+      renderCartAndTotals();
+    });
+
+    document.getElementById("b-promo").addEventListener("input", renderCartAndTotals);
+    document.getElementById("b-search").addEventListener("input", (e) => renderOrders(e.target.value));
+
+    document.getElementById("b-checkout-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fb = document.getElementById("b-feedback");
+      const check = validateCheckout({
+        cart,
+        demoName: document.getElementById("b-name").value,
+        zipCode: document.getElementById("b-zip").value,
+        promoCode: document.getElementById("b-promo").value,
+      });
+      if (!check.valid) {
+        fb.className = "alert-err";
+        fb.innerHTML = "<strong>Please fix before ordering:</strong><ul style='margin:6px 0 0;padding-left:18px;'>" +
+          check.errors.map((err) => `<li>${err}</li>`).join("") + "</ul>";
+        return;
+      }
+      const order = saveOrder({
+        cart,
+        demoName: check.cleanName,
+        zipCode: check.cleanZip,
+        promoCode: check.promoCode,
+        versionLabel: "Version B",
+      });
+      cart = [];
+      fb.className = "alert-ok";
+      fb.innerHTML = `<strong>Demo Order Saved!</strong> Reference: <code>${order.reference}</code> · Total: <strong>${formatMoney(order.totalCents)}</strong>. Reload this page to confirm both stay in Saved Order History.`;
+      renderCartAndTotals();
+      renderOrders();
+    });
+
+    renderSpotlight();
+    renderStep1And2();
+    renderCartAndTotals();
+    renderOrders();
+  </script>
+</body>
+</html>
