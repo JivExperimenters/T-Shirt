@@ -128,6 +128,13 @@
       border-radius: 999px;
       margin-bottom: 6px;
     }
+    .flow-step {
+      position: relative;
+    }
+    .flow-step h2 {
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
     h1, h2 { margin: 0 0 10px; }
     .muted { color: var(--muted); font-size: 0.9rem; margin: 0 0 10px; }
     .option-grid {
@@ -251,7 +258,7 @@
 <body>
   <header>
     <div class="header-inner">
-      <div>
+      <div class="flow-step">
         <strong>ComfyCloth 404 — Version B (Spotlight + 3-Step Guided Flow)</strong>
         <div style="font-size:0.84rem;color:#cbd5e1;">Open code: <strong>CAMPUS10</strong> (10% off) · Free shipping $45+ · $0.00 hidden fees · Demo only</div>
       </div>
@@ -288,7 +295,7 @@
           <div id="shirt-options" class="option-grid"></div>
         </div>
 
-        <div class="step-divider">
+        <div class="step-divider flow-step">
           <span class="step-badge">Step 2 of 3</span>
           <h2 style="font-size:1.1rem;">Pick Size, Quantity &amp; Add to Order</h2>
           <div id="size-options" class="sizes" role="group" aria-label="Select shirt size"></div>
@@ -303,7 +310,7 @@
           <div id="b-cart-list" style="margin-top:10px;"></div>
         </div>
 
-        <div class="step-divider">
+        <div class="step-divider flow-step">
           <span class="step-badge">Step 3 of 3</span>
           <h2 style="font-size:1.1rem;">Demo Shipping &amp; Place Order (Fake Info Only)</h2>
           <div id="b-totals" class="totals"></div>
