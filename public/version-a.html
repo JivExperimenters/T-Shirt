@@ -6,12 +6,13 @@
   <title>Version A — Modernist Grid Storefront | ComfyCloth 404 Build A/B</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #1d4ed8;
+      --bg: #0b0d10;
+      --surface: #11151a;
+      --ink: #ffffff;
+      --muted: #cbd5e1;
+      --border: #303943;
+      --accent: #4d96d8;
+      --gold: #d8b45a;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
       --ok: #166534;
@@ -28,11 +29,11 @@
       font-size: 16px;
     }
     a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 3px solid #f59e0b;
+      outline: 3px solid var(--gold);
       outline-offset: 2px;
     }
     .promo-ribbon {
-      background: #0f172a;
+      background: #050606;
       color: #fff;
       text-align: center;
       padding: 8px 16px;
@@ -55,8 +56,8 @@
     .brand { font-weight: 800; font-size: 1.1rem; }
     .pill {
       display: inline-block;
-      background: #eff6ff;
-      color: var(--accent);
+      background: rgba(77, 150, 216, 0.14);
+      color: #a9cff1;
       font-size: 0.78rem;
       font-weight: 700;
       padding: 3px 9px;
@@ -73,7 +74,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    nav a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    nav a.primary { background: var(--gold); color: #11151a; border-color: var(--gold); }
 
     main {
       max-width: var(--max);
@@ -114,20 +115,20 @@
       cursor: pointer;
     }
     .size-btn[aria-pressed="true"] {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
+      background: var(--gold);
+      color: #11151a;
+      border-color: var(--gold);
     }
     .fit-box {
-      background: #f8fafc;
+      background: #171b20;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
       font-size: 0.8rem;
       color: var(--muted);
     }
-    .bar-track { height: 6px; background: #e2e8f0; border-radius: 999px; margin: 3px 0 6px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--accent); }
+    .bar-track { height: 6px; background: #303943; border-radius: 999px; margin: 3px 0 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--gold); }
     .qty-row { display: flex; gap: 8px; align-items: center; }
     .qty-row input {
       width: 68px;
@@ -136,6 +137,8 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.95rem;
+      background: #171b20;
+      color: var(--ink);
     }
     .btn {
       min-height: 42px;
@@ -148,7 +151,7 @@
       cursor: pointer;
       flex: 1;
     }
-    .btn-secondary { background: #e2e8f0; color: var(--ink); }
+    .btn-secondary { background: #303943; color: var(--ink); }
     .card-err { color: var(--danger); font-size: 0.82rem; font-weight: 600; min-height: 18px; }
 
     .panel {
@@ -188,6 +191,8 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.95rem;
+      background: #171b20;
+      color: var(--ink);
     }
     .alert-err {
       background: var(--danger-bg);
@@ -213,12 +218,12 @@
       padding: 10px 12px;
       margin-bottom: 10px;
       font-size: 0.88rem;
-      background: #f8fafc;
+      background: #171b20;
     }
     .demo-note {
       font-size: 0.82rem;
       color: var(--muted);
-      background: #f1f5f9;
+      background: #171b20;
       padding: 8px 10px;
       border-radius: 8px;
       margin-bottom: 10px;
