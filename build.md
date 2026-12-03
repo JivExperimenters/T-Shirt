@@ -20,6 +20,10 @@ Both `public/version-a.html` and `public/version-b.html` load the exact same **`
 * **Shared Pricing Math:** `S–XL` `$18.00`, `2XL` `$20.00` (`+$2`), `3XL` `$21.00` (`+$3`); open promo code `CAMPUS10` (`-10%`); shipping `$4.99` flat or `$0.00` free at `$45+`; `$0.00` preselected protection fees.
 * **Shared Browser Storage (`localStorage`):** Both versions read and write the exact same `jivitesh_tee_cart_v2` and `jivitesh_tee_orders_v2` keys, so a demo order placed in Version A or Version B persists across reloads in **Saved Order History**.
 
+## Visual theme
+
+The live versions use mostly black surfaces, white text, comfy blue (`#4d96d8`) for selected size and interactive states, and gold (`#d8b45a`) for primary accent actions.
+
 ## 3. Size, Quantity, Total, Invalid-Entry & Save-and-Reload Checks
 
 | Check from Plan | Expected Behavior (Both Version A & Version B) | Observed Result |
