@@ -192,12 +192,14 @@ function saveOrder({ cart, demoName, zipCode, promoCode, versionLabel }) {
 }
 
 function renderShirtSvg(shirt) {
+  const graphicTitle = shirt.title.length > 22 ? shirt.title.slice(0, 19).trim() + "..." : shirt.title;
+  const graphicTagline = shirt.tagline.length > 24 ? shirt.tagline.slice(0, 21).trim() + "..." : shirt.tagline;
   return `
     <svg viewBox="0 0 240 170" role="img" aria-label="${shirt.title} graphic preview" style="width:100%;height:auto;display:block;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;">
       <path d="M72 22 L96 14 Q120 28 144 14 L168 22 L202 52 L182 78 L166 66 L166 156 L74 156 L74 66 L58 78 L38 52 Z" fill="${shirt.colorHex}" stroke="#0f172a" stroke-width="2" />
       <rect x="88" y="54" width="64" height="54" rx="6" fill="rgba(255,255,255,0.09)" stroke="${shirt.accentHex}" stroke-width="2" />
-      <text x="120" y="77" text-anchor="middle" fill="${shirt.accentHex}" font-family="monospace" font-size="10" font-weight="700">${shirt.title.split(" ").slice(0, 2).join(" ")}</text>
-      <text x="120" y="95" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8">${shirt.tagline.slice(0, 20)}</text>
+      <text x="120" y="77" text-anchor="middle" fill="${shirt.accentHex}" font-family="monospace" font-size="8" font-weight="700" textLength="56" lengthAdjust="spacingAndGlyphs">${graphicTitle}</text>
+      <text x="120" y="95" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="7" textLength="56" lengthAdjust="spacingAndGlyphs">${graphicTagline}</text>
     </svg>
   `;
 }
