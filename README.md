@@ -184,6 +184,7 @@ The table below matches the exact issue numbers and states in [JivExperimenters/
 - **Methodology:** [methodology.md](./methodology.md)
 - **Specifications:** [specifications.md](./specifications.md)
 - **Peer feedback log:** [peer-feedback.md](./peer-feedback.md)
+- **Career and opportunity research:** [docs/research/career.md](./docs/research/career.md)
 
 ## Build A/B
 
