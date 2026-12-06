@@ -17,7 +17,7 @@ const SHIRTS = [
   {
     id: "synth-404",
     title: "Synth 404 Tee",
-    tagline: "Signal Lost · Comfy Found",
+    tagline: "404: Sleep Not Found",
     fabric: "6.1 oz 100% US Ringspun Cotton",
     basePriceCents: 1800,
     colorHex: "#4c1d95",
@@ -27,7 +27,7 @@ const SHIRTS = [
   {
     id: "compiler-error",
     title: "Compiler Error Tee",
-    tagline: "Line 42: Expected Coffee",
+    tagline: "Line 42: Coffee Expected",
     fabric: "6.1 oz 100% US Ringspun Cotton",
     basePriceCents: 1800,
     colorHex: "#0f172a",
@@ -37,17 +37,17 @@ const SHIRTS = [
   {
     id: "midnight-debug",
     title: "Midnight Debug Club Tee",
-    tagline: "Works on My Machine",
+    tagline: "Works on the Lab Computer",
     fabric: "6.1 oz 100% US Ringspun Cotton",
     basePriceCents: 1800,
     colorHex: "#1e3a8a",
-    accentHex: "#facc15",
+    accentHex: "#ef7865",
     fit: { label: "True to Size", fitPct: 82, softness: 4.6, wash: 4.7, reviews: 31 },
   },
   {
     id: "pixel-garden",
     title: "Pixel Garden Tee",
-    tagline: "8-Bit Campus Greenhouse",
+    tagline: "Segfault? Go Touch Grass.",
     fabric: "6.1 oz 100% US Ringspun Cotton",
     basePriceCents: 1800,
     colorHex: "#14532d",
@@ -57,7 +57,7 @@ const SHIRTS = [
   {
     id: "ramen-lab",
     title: "Late-Night Ramen Lab Tee",
-    tagline: "Fuel for Finals Week",
+    tagline: "The Dining Hall Closes at 9",
     fabric: "6.1 oz 100% US Ringspun Cotton",
     basePriceCents: 1800,
     colorHex: "#7c2d12",
@@ -68,7 +68,7 @@ const SHIRTS = [
   {
     id: "minimalist-grid",
     title: "Minimalist Grid Tee",
-    tagline: "Swiss Modernism 101",
+    tagline: "Due at 11:59 (Probably)",
     fabric: "6.1 oz 100% US Ringspun Cotton",
     basePriceCents: 1800,
     colorHex: "#334155",
@@ -192,14 +192,56 @@ function saveOrder({ cart, demoName, zipCode, promoCode, versionLabel }) {
 }
 
 function renderShirtSvg(shirt) {
-  const graphicTitle = shirt.title.length > 22 ? shirt.title.slice(0, 19).trim() + "..." : shirt.title;
-  const graphicTagline = shirt.tagline.length > 24 ? shirt.tagline.slice(0, 21).trim() + "..." : shirt.tagline;
+  const graphics = {
+    "synth-404": `
+      <rect x="91" y="59" width="58" height="53" fill="none" stroke="${shirt.accentHex}" stroke-width="2" />
+      <circle cx="99" cy="67" r="2" fill="${shirt.accentHex}" /><circle cx="106" cy="67" r="2" fill="#fff" />
+      <text x="120" y="91" text-anchor="middle" fill="#fff" font-family="monospace" font-size="15" font-weight="700">404</text>
+      <text x="120" y="103" text-anchor="middle" fill="${shirt.accentHex}" font-family="monospace" font-size="7" font-weight="700">NOT FOUND</text>
+      <text x="120" y="126" text-anchor="middle" fill="#fff" font-family="monospace" font-size="6">TRY AFTER CLASS</text>
+    `,
+    "compiler-error": `
+      <rect x="91" y="61" width="58" height="42" rx="4" fill="none" stroke="${shirt.accentHex}" stroke-width="2" />
+      <path d="M98 71l6 5-6 5m11 0h12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="120" y="96" text-anchor="middle" fill="${shirt.accentHex}" font-family="monospace" font-size="8" font-weight="700">ERR 042</text>
+      <text x="120" y="116" text-anchor="middle" fill="#fff" font-family="monospace" font-size="7">EXPECT COFFEE</text>
+    `,
+    "midnight-debug": `
+      <text x="99" y="75" fill="${shirt.accentHex}" font-family="monospace" font-size="7">while (awake) {</text>
+      <text x="105" y="88" fill="#fff" font-family="monospace" font-size="8">debug();</text>
+      <text x="99" y="101" fill="${shirt.accentHex}" font-family="monospace" font-size="7">}</text>
+      <path d="M103 112h34" stroke="#fff" stroke-width="1" stroke-dasharray="2 3" />
+      <text x="120" y="124" text-anchor="middle" fill="#fff" font-family="monospace" font-size="6">WORKS ON MY MACHINE</text>
+    `,
+    "pixel-garden": `
+      <path d="M116 89h8v17h-8zM106 78h8v8h-8zM124 70h8v8h-8zM136 82h8v8h-8zM116 64h8v8h-8z" fill="${shirt.accentHex}" />
+      <path d="M101 107h38" stroke="#fff" stroke-width="2" />
+      <text x="120" y="120" text-anchor="middle" fill="#fff" font-family="monospace" font-size="7" font-weight="700">SEGFAULT?</text>
+      <text x="120" y="131" text-anchor="middle" fill="${shirt.accentHex}" font-family="monospace" font-size="6">TOUCH GRASS</text>
+    `,
+    "ramen-lab": `
+      <path d="M101 83h38l-4 18h-30z" fill="none" stroke="${shirt.accentHex}" stroke-width="2" />
+      <path d="M106 83c-5-8 7-8 2-16m12 16c-5-8 7-8 2-16m10 16c-5-8 7-8 2-16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+      <path d="M96 84h48" stroke="#fff" stroke-width="2" />
+      <text x="120" y="116" text-anchor="middle" fill="${shirt.accentHex}" font-family="monospace" font-size="9" font-weight="700">RAMEN LAB</text>
+      <text x="120" y="127" text-anchor="middle" fill="#fff" font-family="monospace" font-size="7">FINAL FUEL</text>
+    `,
+    "minimalist-grid": `
+      <path d="M99 61v47m14-47v47m14-47v47m14-47v47M99 61h42m-42 15h42m-42 16h42m-42 16h42" fill="none" stroke="${shirt.accentHex}" stroke-width="1" />
+      <path d="M106 82l4 4 7-9" fill="none" stroke="#fff" stroke-width="2" />
+      <text x="120" y="121" text-anchor="middle" fill="#fff" font-family="monospace" font-size="7" font-weight="700">DEADLINE 23:59</text>
+    `,
+  };
+  const graphic = graphics[shirt.id] || `
+    <text x="120" y="88" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9" font-weight="700">COMFYCLOTH</text>
+    <text x="120" y="104" text-anchor="middle" fill="${shirt.accentHex}" font-family="monospace" font-size="8">DROP 01</text>
+  `;
   return `
-    <svg viewBox="0 0 240 170" role="img" aria-label="${shirt.title} graphic preview" style="width:100%;height:auto;display:block;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;">
-      <path d="M72 22 L96 14 Q120 28 144 14 L168 22 L202 52 L182 78 L166 66 L166 156 L74 156 L74 66 L58 78 L38 52 Z" fill="${shirt.colorHex}" stroke="#0f172a" stroke-width="2" />
-      <rect x="88" y="54" width="64" height="54" rx="6" fill="rgba(255,255,255,0.09)" stroke="${shirt.accentHex}" stroke-width="2" />
-      <text x="120" y="77" text-anchor="middle" fill="${shirt.accentHex}" font-family="monospace" font-size="8" font-weight="700" textLength="56" lengthAdjust="spacingAndGlyphs">${graphicTitle}</text>
-      <text x="120" y="95" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="7" textLength="56" lengthAdjust="spacingAndGlyphs">${graphicTagline}</text>
+    <svg viewBox="0 0 240 170" role="img" aria-label="${shirt.title}: ${shirt.tagline} graphic preview" style="width:100%;height:auto;display:block;border-radius:2px;background:#eee7d8;border:1px dashed #c9c0ad;">
+      <path d="M72 22 L96 14 Q120 28 144 14 L168 22 L202 52 L182 78 L166 66 L166 156 L74 156 L74 66 L58 78 L38 52 Z" fill="${shirt.colorHex}" stroke="#172033" stroke-width="2" />
+      <path d="M96 16 Q120 32 144 16" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+      ${graphic}
+      <text x="120" y="145" text-anchor="middle" fill="#fff" font-family="monospace" font-size="5" letter-spacing="0.8">CS LAB // 404</text>
     </svg>
   `;
 }

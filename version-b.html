@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Version B — Spotlight + 3-Step Guided Flow | ComfyCloth 404 Build A/B</title>
+  <title>404 Club — One Tee at a Time</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --ink: #172033;
-      --muted: #526070;
-      --border: #dbe3ec;
-      --comfy-blue: #4d96d8;
-      --accent: #2563a9;
-      --gold: #c99a32;
-      --accent-soft: #eaf2fb;
+      --bg: #f5f0e3;
+      --surface: #fffdf7;
+      --ink: #211f1b;
+      --muted: #625b50;
+      --border: #c9c0ad;
+      --accent: #a32925;
+      --accent-dark: #3a302a;
+      --accent-soft: #efe5d2;
+      --highlight: #b42318;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
       --ok: #166534;
@@ -24,19 +24,41 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
       font-size: 16px;
     }
     a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 3px solid var(--gold);
+      outline: 3px solid var(--highlight);
       outline-offset: 2px;
     }
+    h1, h2, h3, .brand { font-family: Georgia, "Times New Roman", serif; }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; }
+    .club-seal {
+      display: grid;
+      place-items: center;
+      flex: 0 0 48px;
+      height: 48px;
+      background: var(--accent);
+      border: 2px solid #fffdf7;
+      outline: 1px solid var(--accent);
+      outline-offset: 3px;
+      color: #ffffff;
+      font: 800 1rem Georgia, "Times New Roman", serif;
+      transform: rotate(-3deg);
+    }
+    .brand-stack { display: grid; gap: 2px; }
+    .brand { font-size: 1.1rem; letter-spacing: 0.04em; }
+    .brand-sub { color: #eee7d8; font: 700 0.68rem "Courier New", Courier, monospace; letter-spacing: 0.04em; }
+    .brand-note { color: #eee7d8; font: 0.7rem "Courier New", Courier, monospace; }
+    .step-badge, .eyebrow, .size-btn, .btn, .remove-btn {
+      font-family: "Courier New", Courier, monospace;
+    }
     header {
-      background: #f1f5f9;
-      color: #172033;
+      background: #282521;
+      color: #ffffff;
       padding: 16px 20px;
     }
     .header-inner {
@@ -49,15 +71,15 @@
       gap: 12px;
     }
     .header-inner a {
-      color: #172033;
+      color: #ffffff;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
       padding: 7px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 2px;
     }
-    .header-inner a.primary { background: var(--gold); color: #172033; border-color: var(--gold); }
+    .header-inner a.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
     main {
       max-width: var(--max);
@@ -70,16 +92,17 @@
       align-items: end;
       gap: 16px;
       margin-bottom: 18px;
-      padding: 18px 20px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f8fafc 0%, #eef4fb 100%);
+      padding: 16px 18px;
+      border: 1px dashed var(--border);
+      border-radius: 2px;
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
     }
     .eyebrow {
-      color: var(--gold);
+      color: var(--accent-dark);
       font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       margin: 0 0 4px;
     }
@@ -103,7 +126,7 @@
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 2px;
       padding: 20px;
     }
     .spotlight-panel {
@@ -115,8 +138,8 @@
       aspect-ratio: 240 / 170;
       max-height: 390px;
       overflow: hidden;
-      border-radius: 10px;
-      background: #f8fafc;
+      border-radius: 2px;
+      background: #eee7d8;
     }
     .step-badge {
       display: inline-block;
@@ -125,7 +148,7 @@
       font-weight: 800;
       font-size: 0.78rem;
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: 2px;
       margin-bottom: 6px;
     }
     h1, h2 { margin: 0 0 10px; }
@@ -139,7 +162,7 @@
     .shirt-opt {
       text-align: left;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 2px;
       border: 1px solid var(--border);
       background: var(--surface);
       cursor: pointer;
@@ -148,16 +171,17 @@
       line-height: 1.35;
     }
     .shirt-opt .option-tagline { color: var(--muted); display: block; margin-top: 3px; }
+    .option-code { display: block; color: var(--accent); font: 700 0.68rem "Courier New", Courier, monospace; margin-bottom: 4px; }
     .shirt-opt[aria-pressed="true"] {
       border-color: var(--accent);
-      background: #eaf2fb;
+      background: var(--accent-soft);
       box-shadow: inset 0 0 0 1px var(--accent);
     }
     .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .size-btn {
       min-height: 40px;
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 2px;
       border: 1px solid var(--border);
       background: var(--surface);
       font-weight: 600;
@@ -165,7 +189,7 @@
     }
     .size-btn[aria-pressed="true"] {
       background: var(--accent);
-      color: #172033;
+      color: #ffffff;
       border-color: var(--accent);
     }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
@@ -175,7 +199,7 @@
       min-height: 42px;
       padding: 8px 10px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 2px;
       font-size: 0.95rem;
       background: #ffffff;
       color: var(--ink);
@@ -183,53 +207,36 @@
     .btn {
       min-height: 44px;
       padding: 10px 16px;
-      border-radius: 8px;
+      border-radius: 2px;
       border: none;
-      background: var(--gold);
-      color: #172033;
+      background: var(--accent);
+      color: #ffffff;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-dark { background: var(--gold); color: #172033; }
+    .btn-dark { background: var(--accent-dark); color: #ffffff; }
     .step-divider { border-top: 1px solid var(--border); margin: 18px 0; padding-top: 16px; }
     .fit-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 12px;
-      font-size: 0.88rem;
+      border-top: 1px dashed var(--border);
+      padding: 10px 0 0;
+      margin-top: 10px;
+      font-size: 0.86rem;
     }
-    .fit-box h3 {
-      margin: 0 0 8px;
-      font-size: 0.98rem;
-    }
-    .fit-facts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .fit-facts div {
-      min-width: 0;
-      color: var(--muted);
-    }
-    .fit-facts strong {
-      display: block;
-      color: var(--ink);
-      font-size: 0.9rem;
-    }
-    .bar-track { height: 7px; background: #dde5ed; border-radius: 999px; margin: 4px 0 8px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--gold); }
-    .totals { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 12px 0; font-size: 0.92rem; }
+    .fit-note { margin: 4px 0 0; color: var(--muted); line-height: 1.6; }
+    .totals { background: transparent; border-block: 1px dashed var(--border); border-radius: 0; padding: 12px 0; margin: 12px 0; font-size: 0.92rem; }
     .totals div { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .totals .grand { font-weight: 800; font-size: 1.06rem; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 6px; }
     .totals-heading {
       margin: 0 0 8px;
       font-size: 0.98rem;
     }
-    .alert-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.88rem; }
-    .alert-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.88rem; }
-    .order-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background: #f8fafc; font-size: 0.9rem; }
+    .alert-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; border-radius: 2px; padding: 10px 12px; margin-top: 10px; font-size: 0.88rem; }
+    .alert-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; border-radius: 2px; padding: 10px 12px; margin-top: 10px; font-size: 0.88rem; }
+    .order-card { border: 1px dashed var(--border); border-radius: 2px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface); font-size: 0.9rem; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
+    .cart-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .cart-item > span:last-child { text-align: right; white-space: nowrap; }
+    .remove-btn { min-height: 36px; margin-left: 8px; padding: 5px 9px; border: 1px solid #b42318; border-radius: 2px; background: transparent; color: #8f211c; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
     @media (max-width: 820px) {
       .split { grid-template-columns: 1fr; }
       .page-intro { align-items: start; flex-direction: column; }
@@ -240,7 +247,6 @@
       .panel, .page-intro { padding: 16px; }
       .header-inner { align-items: start; }
       .option-grid { grid-template-columns: 1fr; }
-      .fit-facts { grid-template-columns: 1fr; }
       .row { align-items: stretch; }
       .row > div { width: 100% !important; }
       .row .btn { width: 100%; }
@@ -252,12 +258,17 @@
   <header>
     <div class="header-inner">
       <div>
-        <strong>ComfyCloth 404 — Version B (Spotlight + 3-Step Guided Flow)</strong>
-        <div style="font-size:0.84rem;color:var(--muted);">Open code: <strong>CAMPUS10</strong> (10% off) · Free shipping $45+ · $0.00 hidden fees · Demo only</div>
+        <div class="brand-lockup">
+          <span class="club-seal" aria-hidden="true">404</span>
+          <div class="brand-stack">
+            <strong class="brand">404 CLUB</strong>
+            <span class="brand-sub">CS LAB · CAMPUS PRINT CLUB</span>
+            <span class="brand-note">UNOFFICIAL STUDENT PROJECT · CAMPUS10 = 10% OFF</span>
+          </div>
+        </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="./build">Build A/B Record</a>
-        <a class="primary" href="./version-a.html">Try Version A (Grid)</a>
+        <a class="primary" href="./version-a.html">Back to all tees →</a>
       </div>
     </div>
   </header>
@@ -265,10 +276,10 @@
   <main>
     <section class="page-intro" aria-labelledby="page-title">
       <div>
-        <p class="eyebrow">Build B · Guided preview</p>
-        <h1 id="page-title">Build a tee in three clear steps.</h1>
+        <p class="eyebrow">CS LAB 404 / SHIRT REQUEST RETURNED 404</p>
+        <h1 id="page-title">NO SHIRT DETECTED.</h1>
       </div>
-      <p>Choose a graphic, select size and quantity, then review one transparent demo total.</p>
+      <p>Pick one. Pick a size. Get back to class. This checkout is pretend.</p>
     </section>
     <div class="split">
       <!-- Live Spotlight Preview -->
@@ -281,37 +292,37 @@
       </section>
 
       <!-- 3-Step Guided Flow -->
-      <section class="panel" aria-label="3-Step guided demo checkout">
+      <section class="panel" aria-label="404 Club quick order">
         <div>
-          <span class="step-badge">Step 1 of 3</span>
-          <h2 style="font-size:1.1rem;">Pick Your Graphic Tee (6 Options)</h2>
+          <span class="step-badge">01 / PICK ONE</span>
+          <h2 style="font-size:1.1rem;">Choose a tee</h2>
           <div id="shirt-options" class="option-grid"></div>
         </div>
 
         <div class="step-divider">
-          <span class="step-badge">Step 2 of 3</span>
-          <h2 style="font-size:1.1rem;">Pick Size, Quantity &amp; Add to Order</h2>
+          <span class="step-badge">02 / GET YOUR SIZE</span>
+          <h2 style="font-size:1.1rem;">Size &amp; quantity</h2>
           <div id="size-options" class="sizes" role="group" aria-label="Select shirt size"></div>
           <div class="row">
             <div style="width:110px;">
               <label for="b-qty">Quantity (1–20)</label>
               <input id="b-qty" type="text" value="1" inputmode="numeric" />
             </div>
-            <button type="button" id="b-add-btn" class="btn">Add Selected Shirt to Order</button>
+            <button type="button" id="b-add-btn" class="btn">ADD TO CART</button>
           </div>
           <div id="b-qty-err" role="alert" style="color:var(--danger);font-size:0.86rem;font-weight:600;"></div>
           <div id="b-cart-list" style="margin-top:10px;"></div>
         </div>
 
         <div class="step-divider">
-          <span class="step-badge">Step 3 of 3</span>
-          <h2 style="font-size:1.1rem;">Demo Shipping &amp; Place Order (Fake Info Only)</h2>
+          <span class="step-badge">03 / CHECK OUT</span>
+          <h2 style="font-size:1.1rem;">Fake details only</h2>
           <div id="b-totals" class="totals"></div>
           <form id="b-checkout-form" novalidate>
             <div class="row">
               <div style="flex:1;min-width:180px;">
-                <label for="b-name">Fictional Demo Name *</label>
-                <input id="b-name" type="text" placeholder="e.g., Maya Lin (Demo)" autocomplete="off" />
+                <label for="b-name">Name (make one up) *</label>
+                <input id="b-name" type="text" placeholder="e.g., Alex Sample" autocomplete="off" />
               </div>
               <div style="width:140px;">
                 <label for="b-zip">5-Digit ZIP *</label>
@@ -321,7 +332,7 @@
             <label for="b-promo">Promo Code (optional — try CAMPUS10)</label>
             <input id="b-promo" type="text" placeholder="CAMPUS10" autocomplete="off" />
             <div style="margin-top:14px;">
-              <button type="submit" class="btn btn-dark" style="width:100%;">Place Demo Order</button>
+              <button type="submit" class="btn btn-dark" style="width:100%;">Save demo receipt</button>
             </div>
             <div id="b-feedback" role="alert" aria-live="polite"></div>
           </form>
@@ -330,7 +341,8 @@
     </div>
 
     <section class="panel" aria-label="Saved order history">
-      <h2>Saved Order History (Same Browser Storage Across Reloads)</h2>
+      <h2>Order log</h2>
+      <p class="muted">Saved in this browser, including after a refresh.</p>
       <div style="max-width:320px;margin-bottom:12px;">
         <label for="b-search">Find by Reference (e.g., DEMO-1001)</label>
         <input id="b-search" type="text" placeholder="Filter by reference..." />
@@ -353,21 +365,18 @@
       document.getElementById("spotlight-meta").textContent = `${shirt.tagline} · ${shirt.fabric}`;
       document.getElementById("spotlight-price").textContent = `${formatMoney(price)} (Size ${activeSize})`;
       document.getElementById("spotlight-fit").innerHTML = `
-        <h3>Fit &amp; fabric at a glance</h3>
-        <div class="fit-facts">
-          <div>Fit<strong>${shirt.fit.label} · ${shirt.fit.fitPct}%</strong></div>
-          <div>Softness<strong>${shirt.fit.softness}/5</strong></div>
-          <div>Wash durability<strong>${shirt.fit.wash}/5</strong></div>
+        <div class="fit-note">
+          <strong>FIT NOTES · ${shirt.fit.reviews} DEMO REVIEWS</strong><br/>
+          ${shirt.fit.label} · Fit ${shirt.fit.fitPct}% · Softness ${shirt.fit.softness}/5 · Wash ${shirt.fit.wash}/5
         </div>
-        <div class="bar-track" aria-label="${shirt.fit.fitPct}% wearer fit rating"><div class="bar-fill" style="width:${shirt.fit.fitPct}%"></div></div>
-        <div class="muted">Based on ${shirt.fit.reviews} demo reviews.</div>
       `;
     }
 
     function renderStep1And2() {
       const optEl = document.getElementById("shirt-options");
-      optEl.innerHTML = SHIRTS.map((s) => `
+      optEl.innerHTML = SHIRTS.map((s, index) => `
         <button type="button" class="shirt-opt" data-id="${s.id}" aria-pressed="${s.id === activeShirtId}">
+          <span class="option-code">TEE NO. ${String(index + 1).padStart(2, "0")} / CS LAB 404</span>
           <strong>${s.title}</strong><br/>
           <span class="option-tagline">${s.tagline}</span>
         </button>
@@ -398,13 +407,13 @@
     function renderCartAndTotals() {
       const listEl = document.getElementById("b-cart-list");
       if (cart.length === 0) {
-        listEl.innerHTML = `<p class="muted">No shirts added yet. Click <strong>Add Selected Shirt to Order</strong> in Step 2.</p>`;
+        listEl.innerHTML = `<p class="muted">Cart's empty. Pick a tee above.</p>`;
       } else {
         listEl.innerHTML = cart.map((item, i) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:0.9rem;">
+          <div class="cart-item">
             <span><strong>${item.title}</strong> (${item.size}) × ${item.quantity}</span>
             <span><strong>${formatMoney(item.unitPriceCents * item.quantity)}</strong>
-              <button type="button" data-rm="${i}" style="margin-left:8px;cursor:pointer;">×</button>
+              <button type="button" class="remove-btn" data-rm="${i}" aria-label="Remove ${item.title} from cart">Remove</button>
             </span>
           </div>
         `).join("");
