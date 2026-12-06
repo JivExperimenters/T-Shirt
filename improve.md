@@ -33,4 +33,4 @@
 ## 3. Phone Layout, Links, User Stories & Same-Reviewer Retry
 
 * **Phone (`375px`), Links & User Stories Check:** Verified 1-column mobile stacking, working links between `version-a.html`, `version-b.html`, `build.md`, and `plan.md`, and matching saved order reference and total (`DEMO-1002 · $21.19`) after reloading in the same browser.
-* **Same-Reviewer Retry (`@mnguyenht` on Issue #32):** Retry requested on [Issue #32](https://github.com/JivExperimenters/T-Shirt/issues/32) after PR #38 — *(paste Minh's retry confirmation here once he replies, or note that you are awaiting his retry and notified Professor Williams).*
+* **Same-Reviewer Retry (`@mnguyenht` on Issue #32):** Minh retried `version-a.html` after the fixes and confirmed: *"Order logic works fine, phone layout looks fine, but would improve by having a bottom corner shopping cart item for quick checkout, and there are definitely improvements."* ([Issue #32](https://github.com/JivExperimenters/T-Shirt/issues/32) — bottom-corner quick-checkout button saved for next polish pass).
