@@ -1,4 +1,4 @@
-# Build A/B — ComfyCloth 404 Live Versions, Checks & Launch Choice (IS117-007)
+# Build A/B — 404 Club Live Versions, Checks & Launch Choice (IS117-007)
 
 **Student:** Jivitesh Duddu (`@JivExperimenters`)  
 **Target Shopper Carried Forward:** **Maya, 20** (Creative college student shopping for expressive graphic tees with clear fit, fabric weight, and zero surprise fees).
@@ -7,8 +7,8 @@
 
 | Resource | Direct Link | Notes |
 | --- | --- | --- |
-| **Live Version A (Modernist Catalog Grid)** | [jivexperimenters.github.io/T-Shirt/version-a.html](https://jivexperimenters.github.io/T-Shirt/version-a.html) | 6-shirt responsive grid + inline size pricing (`S–3XL`) + side-by-side demo checkout. |
-| **Live Version B (Spotlight + 3-Step Guided Flow)** | [jivexperimenters.github.io/T-Shirt/version-b.html](https://jivexperimenters.github.io/T-Shirt/version-b.html) | Live single-shirt spotlight preview paired with a 3-step guided checkout flow. |
+| **Live Version A (Catalog Grid)** | [jivexperimenters.github.io/T-Shirt/version-a.html](https://jivexperimenters.github.io/T-Shirt/version-a.html) | Student print-shop look, six-shirt responsive grid, and side-by-side demo checkout. |
+| **Live Version B (One Tee at a Time)** | [jivexperimenters.github.io/T-Shirt/version-b.html](https://jivexperimenters.github.io/T-Shirt/version-b.html) | One-shirt preview with a short, three-step demo checkout. |
 | **Shared Code, Content & Data Module** | [`store-shared.js`](https://github.com/JivExperimenters/T-Shirt/blob/main/public/store-shared.js) | Single source of truth reused by both Version A and Version B (6 shirts, pricing rules, validation, SVG previews, `localStorage` order history). |
 | **GitHub Repository & Setup** | [github.com/JivExperimenters/T-Shirt](https://github.com/JivExperimenters/T-Shirt) | VitePress static site + GitHub Actions deployment (`public/` files copy straight to GitHub Pages root). |
 | **Store Plan** | [Store Plan (`plan.md`)](./plan) | Competitive research (`E01–E12`), user stories, and browser-storage design. |
@@ -21,7 +21,7 @@ Both `public/version-a.html` and `public/version-b.html` load the exact same `pu
 * **Shared Browser Storage (`localStorage`):** Both versions read and write the exact same `jivitesh_tee_cart_v2` and `jivitesh_tee_orders_v2` keys, so a demo order placed in Version A or Version B persists across reloads in **Saved Order History**.
 
 ### Visual Theme
-Following peer review in [Issue #32](https://github.com/JivExperimenters/T-Shirt/issues/32) and PR #35, both live versions use a clean **white theme** with dark high-contrast text, comfy blue (`#4d96d8`) for selected size and interactive states, and gold (`#d8b45a`) for primary accent actions.
+The storefront identity is **404 Club / CS Lab Campus Print Club**: a 404 seal, numbered tee issues, warm paper-like backgrounds, dark ink, error-red actions, serif headlines, and typewriter labels. It is presented as an independent student project, not official college merchandise. Product notes and terminal/deadline graphics carry the same club mark; no external fonts or image services are required.
 
 ## 3. Size, Quantity, Total, Invalid-Entry & Save-and-Reload Checks
 
@@ -46,10 +46,10 @@ Following peer review in [Issue #32](https://github.com/JivExperimenters/T-Shirt
 
 ## 5. Which Version I Would Launch & Why
 
-* **Launch Choice: Version A (Modernist Catalog Grid + Side-by-Side Cart & Demo Checkout)**
-* **Why:** Our target shopper (**Maya, 20**) wants to compare multiple original graphic tees at a glance while checking exact fabric weight (`6.1 oz`), per-size pricing (`S–3XL`), and wearer fit scores without clicking back and forth. Version A lets her scan all 6 shirts side by side and watch her cart total update immediately on the same screen, with zero hidden fees and instant save-and-reload order history (`DEMO-1001`). Version B's Spotlight + 3-Step Guided Flow works well for a shopper focused on one pre-chosen shirt, but Version A better supports browsing and comparing across the full ComfyCloth 404 lineup.
+* **Launch Choice: Version A (Catalog Grid + Side-by-Side Cart & Demo Checkout)**
+* **Why:** Our target shopper (**Maya, 20**) wants to compare multiple original graphic tees at a glance while checking exact fabric weight (`6.1 oz`), per-size pricing (`S–3XL`), and wearer fit scores without clicking back and forth. Version A lets her scan all 6 shirts side by side and watch her cart total update immediately on the same screen, with zero hidden fees and instant save-and-reload order history (`DEMO-1001`). Version B's one-shirt flow works well for a shopper focused on one pre-chosen shirt, but Version A better supports browsing and comparing across the full 404 Club lineup.
 
 ## 6. What I Built Myself vs. How AI Helped & Peer Feedback
 
-* **Built & Decided Myself:** Conducted the 3-retailer audit (`E01–E12`), defined Maya's persona, store name (**ComfyCloth 404**), lead shirt (**Synth 404 Tee**), honest pricing rules (`$0.00` preselected fees, open `CAMPUS10` code), and 5 invalid-entry checks; ran the live save-and-reload order checks (`DEMO-1001` and `DEMO-1002`); and addressed peer feedback across [Issues #3, #4, #10, #12, #13, #14, and #32](https://github.com/JivExperimenters/T-Shirt/issues?q=is%3Aissue+state%3Aclosed) (PRs #33–#36).
+* **Built & Decided Myself:** Conducted the 3-retailer audit (`E01–E12`), defined Maya's persona, storefront name (**404 Club**), lead shirt (**Synth 404 Tee**), honest pricing rules (`$0.00` preselected fees, open `CAMPUS10` code), and 5 invalid-entry checks; ran the live save-and-reload order checks (`DEMO-1001` and `DEMO-1002`); and addressed peer feedback across [Issues #3, #4, #10, #12, #13, #14, and #32](https://github.com/JivExperimenters/T-Shirt/issues?q=is%3Aissue+state%3Aclosed) (PRs #33–#36).
 * **How AI Helped (and How I Checked It):** Used AI to draft `public/store-shared.js`, `version-a.html`, and `version-b.html`, and to audit `build.md`. I verified the pricing math and invalid-entry rules, confirmed no real payment or personal data is collected, and caught and corrected an earlier AI draft of `build.md` that still described the old dark theme and contained an inaccurate note about the classmate review.
