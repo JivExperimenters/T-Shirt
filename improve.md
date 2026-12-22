@@ -1,8 +1,8 @@
 # Improve — ComfyCloth 404 Storefront Revision & Peer Retry Log (IS117-007)
 
-**Student:** Jivitesh Duddu (`@JivExperimenters`)  
-**Chosen Launch Version:** **Version A** ([`version-a.html`](https://jivexperimenters.github.io/T-Shirt/version-a.html))  
-**Alternative Version Kept Live:** **Version B** ([`version-b.html`](https://jivexperimenters.github.io/T-Shirt/version-b.html))  
+**Student:** Jivitesh Duddu (`@JivExperimenters`)
+**Chosen Launch Version:** **Version A** ([`version-a.html`](https://jivexperimenters.github.io/T-Shirt/version-a.html))
+**Alternative Version Kept Live:** **Version B** ([`version-b.html`](https://jivexperimenters.github.io/T-Shirt/version-b.html))
 **Repository:** [github.com/JivExperimenters/T-Shirt](https://github.com/JivExperimenters/T-Shirt) · **Build A/B Record:** [`build.md`](./build.md)
 
 ---
