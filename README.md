@@ -1,3 +1,10 @@
+---
+head:
+  - - meta
+    - http-equiv: refresh
+      content: "0; url=./version-a.html"
+---
+
 # Competitive Research Critique: T-Shirt Retailers (IS117-007)
 
 **Student:** Jivitesh Duddu

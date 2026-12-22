@@ -232,6 +232,8 @@ const SHIRTS = [
   },
 ];
 
+const SHIRTS_VERSION_B = SHIRTS.slice(0, 6);
+
 function formatMoney(cents) {
   return "$" + (cents / 100).toFixed(2);
 }
@@ -482,6 +484,7 @@ function renderShirtSvg(shirt) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     SHIRTS,
+    SHIRTS_VERSION_B,
     SIZES,
     formatMoney,
     getUnitPriceCents,

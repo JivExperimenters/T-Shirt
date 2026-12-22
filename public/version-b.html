@@ -353,12 +353,12 @@
 
   <script src="./store-shared.js"></script>
   <script>
-    let activeShirtId = SHIRTS[0].id;
+    let activeShirtId = SHIRTS_VERSION_B[0].id;
     let activeSize = "M";
     let cart = loadCart();
 
     function renderSpotlight() {
-      const shirt = SHIRTS.find((s) => s.id === activeShirtId);
+      const shirt = SHIRTS_VERSION_B.find((s) => s.id === activeShirtId);
       const price = getUnitPriceCents(activeShirtId, activeSize);
       document.getElementById("spotlight-svg").innerHTML = renderShirtSvg(shirt);
       document.getElementById("spotlight-title").textContent = shirt.title;
@@ -374,7 +374,7 @@
 
     function renderStep1And2() {
       const optEl = document.getElementById("shirt-options");
-      optEl.innerHTML = SHIRTS.map((s, index) => `
+      optEl.innerHTML = SHIRTS_VERSION_B.map((s, index) => `
         <button type="button" class="shirt-opt" data-id="${s.id}" aria-pressed="${s.id === activeShirtId}">
           <span class="option-code">TEE NO. ${String(index + 1).padStart(2, "0")} / CS LAB 404</span>
           <strong>${s.title}</strong><br/>
@@ -463,7 +463,7 @@
         return;
       }
       errEl.textContent = "";
-      const shirt = SHIRTS.find((s) => s.id === activeShirtId);
+      const shirt = SHIRTS_VERSION_B.find((s) => s.id === activeShirtId);
       const unitPriceCents = getUnitPriceCents(activeShirtId, activeSize);
       const existing = cart.find((i) => i.shirtId === activeShirtId && i.size === activeSize);
       if (existing) {
