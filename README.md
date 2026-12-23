@@ -3,6 +3,9 @@ head:
   - - meta
     - http-equiv: refresh
       content: "0; url=./version-a.html"
+  - - script
+    - type: text/javascript
+    - window.location.replace("./version-a.html");
 ---
 
 # Competitive Research Critique: T-Shirt Retailers (IS117-007)
