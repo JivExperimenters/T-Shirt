@@ -110,14 +110,14 @@
     }
     .catalog-header {
       margin-bottom: 16px;
-      padding: 16px 18px;
+      padding: 22px 24px;
       border: 1px dashed var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 2px;
       background: var(--surface);
     }
     .catalog-header h1 {
-      margin: 0 0 6px;
+      margin: 0 0 10px;
       font-size: clamp(1.45rem, 3vw, 2rem);
       line-height: 1.15;
     }
@@ -134,6 +134,24 @@
       color: var(--muted);
       margin: 0;
       font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .catalog-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .catalog-trust span {
+      display: inline-block;
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font: 700 0.68rem "Courier New", Courier, monospace;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
     }
     .grid {
       display: grid;
@@ -150,6 +168,13 @@
       gap: 8px;
       min-width: 0;
       overflow: hidden;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+    .card:hover,
+    .card:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(58, 48, 42, 0.12);
+      transform: translateY(-2px);
     }
     .card h2 { font-size: 1.05rem; margin: 0; }
     .tee-index {
@@ -333,7 +358,12 @@
       <div class="catalog-header">
         <p class="catalog-kicker">CS LAB 404 / ISSUE 01 / PRINTED AFTER CLASS</p>
         <h1>ERROR 404: SHIRT NOT FOUND.</h1>
-        <p class="catalog-summary">A six-tee student run for lectures, labs, and one-more-commit nights. Pick a size; get back to your assignment.</p>
+        <p class="catalog-summary">Campus-made tees for lectures, labs, and late-night builds. Choose your size and make it yours.</p>
+        <div class="catalog-trust" aria-label="Store highlights">
+          <span>Campus print club</span>
+          <span>6.1 oz cotton</span>
+          <span>Demo checkout</span>
+        </div>
       </div>
       <div id="catalog" class="grid"></div>
     </section>
