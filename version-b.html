@@ -92,7 +92,7 @@
       align-items: end;
       gap: 16px;
       margin-bottom: 18px;
-      padding: 16px 18px;
+      padding: 22px 24px;
       border: 1px dashed var(--border);
       border-radius: 2px;
       background: var(--surface);
@@ -107,7 +107,7 @@
       margin: 0 0 4px;
     }
     .page-intro h1 {
-      margin: 0;
+      margin: 0 0 10px;
       font-size: clamp(1.55rem, 4vw, 2.2rem);
       line-height: 1.12;
     }
@@ -115,6 +115,22 @@
       max-width: 420px;
       color: var(--muted);
       margin: 6px 0 0;
+    }
+    .page-intro-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .page-intro-trust span {
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font: 700 0.68rem "Courier New", Courier, monospace;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
     }
     .split {
       display: grid;
@@ -169,6 +185,13 @@
       font-size: 0.88rem;
       color: var(--ink);
       line-height: 1.35;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+    .shirt-opt:hover,
+    .shirt-opt:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(58, 48, 42, 0.12);
+      transform: translateY(-1px);
     }
     .shirt-opt .option-tagline { color: var(--muted); display: block; margin-top: 3px; }
     .option-code { display: block; color: var(--accent); font: 700 0.68rem "Courier New", Courier, monospace; margin-bottom: 4px; }
@@ -279,7 +302,14 @@
         <p class="eyebrow">CS LAB 404 / SHIRT REQUEST RETURNED 404</p>
         <h1 id="page-title">NO SHIRT DETECTED.</h1>
       </div>
-      <p>Pick one. Pick a size. Get back to class. This checkout is pretend.</p>
+      <div>
+        <p>Pick one. Pick a size. Get back to class. This checkout is pretend.</p>
+        <div class="page-intro-trust" aria-label="Store highlights">
+          <span>21 campus tees</span>
+          <span>6.1 oz cotton</span>
+          <span>Demo checkout</span>
+        </div>
+      </div>
     </section>
     <div class="split">
       <!-- Live Spotlight Preview -->
@@ -351,7 +381,7 @@
     </section>
   </main>
 
-  <script src="./store-shared.js"></script>
+  <script src="./public/store-shared.js"></script>
   <script>
     let activeShirtId = SHIRTS[0].id;
     let activeSize = "M";
